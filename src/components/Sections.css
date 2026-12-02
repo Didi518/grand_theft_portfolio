@@ -87,3 +87,7 @@
   .play-circle { transition: none; }
   .meet-play:hover, .meet-play:focus-visible, .project-card:hover .project-play { transform: translate(-50%, -50%); }
 }
+
+/* A project without a destination remains a real, non-interactive card. */
+.project-card-pending:hover .feature-art { transform: none; }
+.project-status { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 90%; padding: calc(2 * var(--u)) calc(3 * var(--u)); border: 1px solid #ccc2f566; border-radius: 1000px; background: #0c0d1be0; color: var(--color-lilac); font-size: calc(3.5 * var(--u)); line-height: 1.2; text-align: center; }

@@ -33,7 +33,7 @@
   z-index: -2;
   background: url('../assets/brand/loader-logo.svg') center / 100% 100% no-repeat;
   filter: drop-shadow(0 0 var(--u) #38365d);
-  animation: loader-back 2.15s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite both;
+  animation: loader-back 1.2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite both;
 }
 
 /* Front: the logo shape filled with a pulsing colour, and a blurred pink shine sweeping across it. */
@@ -45,7 +45,7 @@
   background: #1f1f38;
   -webkit-mask: url('../assets/brand/loader-logo.svg') center / 100% 100% no-repeat;
   mask: url('../assets/brand/loader-logo.svg') center / 100% 100% no-repeat;
-  animation: loader-fill 2.15s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite both;
+  animation: loader-fill 1.2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite both;
 }
 .loader-logo-front::after {
   content: '';
@@ -58,7 +58,7 @@
   background: linear-gradient(232deg, #ffb2c6 20%, #988bd0 70%);
   filter: blur(5px);
   transform: skew(-45deg, 45deg);
-  animation: loader-shine 2.15s cubic-bezier(0.77, 0, 0.175, 1) infinite both;
+  animation: loader-shine 1.2s cubic-bezier(0.77, 0, 0.175, 1) infinite both;
 }
 
 @keyframes loader-fill {

@@ -40,17 +40,30 @@ export default function MeetTheDeveloper() {
             <span className="feature-pill"><PlayIcon />{meet.featured.button}</span>
           </div>
         </a>
-        <div className="project-grid">
-          {meet.projects.map((project, index) => (
-            <a className="project-card feature-card" key={project.title} href={LINKS.projects[index]}>
-              <img className="feature-art" src={projects[index]} alt="" decoding="async" />
-              <span className="play-circle project-play"><PlayIcon /></span>
-              <div className="feature-copy">
-                <p className="feature-eyebrow">{project.eyebrow}</p>
-                <h3>{project.title}</h3>
-              </div>
-            </a>
-          ))}
+        <div className="project-grid" id="projets" tabIndex={-1}>
+          {meet.projects.map((project, index) => {
+            const href = LINKS.projects[index]
+            const Card = href ? 'a' : 'article'
+            const linkProps = href ? {
+              href,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              'aria-label': `${meet.projectOpen} : ${project.title} (${meet.projectNewTab})`,
+            } : {}
+
+            return (
+              <Card className={`project-card feature-card${href ? '' : ' project-card-pending'}`} key={project.title} {...linkProps}>
+                <img className="feature-art" src={projects[index]} alt="" decoding="async" />
+                {href
+                  ? <span className="play-circle project-play" aria-hidden="true"><PlayIcon /></span>
+                  : <span className="project-status">{meet.projectPending}</span>}
+                <div className="feature-copy">
+                  <p className="feature-eyebrow">{project.eyebrow}</p>
+                  <h3>{project.title}</h3>
+                </div>
+              </Card>
+            )
+          })}
         </div>
       </div>
     </section>

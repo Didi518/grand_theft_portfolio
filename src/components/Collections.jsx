@@ -48,7 +48,7 @@ function CollectionHeading({ id, title, all, link }) {
   return <div className="collection-heading"><h2 id={id}>{title}</h2><a href={link}>{all} <span aria-hidden="true">→</span></a></div>
 }
 export function Clients() {
-  return <section className="collection clients" aria-labelledby="clients-title">
+  return <section className="collection clients" id="clients" tabIndex={-1} aria-labelledby="clients-title">
     <CollectionHeading id="clients-title" title={clients.title} all={clients.all} link={LINKS.allClients} />
     <CardCarousel id="client-cards" title={clients.title} columns={2}>
       {clients.cards.map((card, index) => <a className="feature-card project-card client-card" key={card.title} href={LINKS.clients[index]}>
@@ -59,7 +59,7 @@ export function Clients() {
   </section>
 }
 export function Blog() {
-  return <section className="collection blog" aria-labelledby="blog-title">
+  return <section className="collection blog" id="blog" tabIndex={-1} aria-labelledby="blog-title">
     <CollectionHeading id="blog-title" title={blog.title} all={blog.all} link={LINKS.allPosts} />
     <CardCarousel id="blog-cards" title={blog.title} columns={3}>
       {blog.posts.map((post, index) => <a className="blog-card" href={LINKS.blog[index]} key={post.title}>

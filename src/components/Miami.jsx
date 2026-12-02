@@ -37,7 +37,7 @@ function CityBackdrop() {
 export default function Miami() {
   return <section className="miami" aria-labelledby="miami-title">
     <div className="city-stage"><CityBackdrop /></div>
-    <div className="miami-bio">
+    <div className="miami-bio" id="a-propos" tabIndex={-1}>
       <h2 id="miami-title">{miami.title}</h2>
       <p>{miami.bio}</p>
     </div>

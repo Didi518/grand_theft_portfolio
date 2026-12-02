@@ -1,6 +1,6 @@
 # Contenu — version française
 
-Textes du portfolio Grand Theft Developer, dans l’ordre de la page. Ce fichier reste la source de vérité de `src/content.js`. Les textes intégrés aux illustrations ne sont pas modifiés par cette localisation. Les projets, clients, chiffres, disponibilités, dates et liens sont des exemples à vérifier ou à remplacer avant publication.
+Textes du portfolio Grand Theft Developer, dans l’ordre de la page. Ce fichier reste la source de vérité de `src/content.js`. Les trois illustrations projets sont localisées ; les autres textes intégrés aux illustrations restent inchangés. Les clients, chiffres, disponibilités, dates et autres liens sont des exemples à vérifier ou à remplacer avant publication.
 
 **Page :** titre « Grand Theft Developer · Kevin, développeur full-stack ». Description : « Portfolio de Kevin, développeur full-stack à Montpellier. Portfolio de fan, style GTA VI. Sans lien avec Rockstar Games. »
 
@@ -8,7 +8,7 @@ Textes du portfolio Grand Theft Developer, dans l’ordre de la page. Ce fichier
 
 **Loader :** « Chargement ».
 
-**Navbar :** monogramme GTD, bouton « Me recruter ». Libellés d’accessibilité : « Navigation principale », « Grand Theft Developer, retour en haut de page », « Ouvrir le menu ».
+**Navbar :** monogramme KO, bouton « M’engager ». Libellés d’accessibilité : « Navigation principale », « Grand Theft Developer, retour en haut de page », « Ouvrir le menu », « Fermer le menu ». Entrées : Accueil, Projets, Services, À propos, Clients, Blog, Contact (ancres internes). Pied du menu : « Français », « M’engager ».
 
 **Hero**
 
@@ -21,7 +21,9 @@ Textes du portfolio Grand Theft Developer, dans l’ordre de la page. Ce fichier
 
 - Scène : surtitre « À découvrir », titre « Rencontrez le développeur », bouton « Voir ».
 - Carte principale : surtitre « À découvrir », titre « En route », bouton « Voir ».
-- Cartes projets : « IA » → « Assistant de lecture IA » ; « Web 3D » → « Site de basket en 3D » ; « Mobile » → « Appli de langues React Native ».
+- Cartes projets : « Application web · MERN » → « 6 Stars Food » (https://mern-eats-frontend.onrender.com/) ; « Agent IA · OpenTUI » → « Vicecode » (démonstration à venir, aucun lien) ; « Plateforme vidéo · Next.js » → « GroovyTube » (https://groovy-tube.vercel.app/).
+- Les deux sites s’ouvrent dans un nouvel onglet. Libellé : « Ouvrir le projet ». Vicecode affiche « Démonstration à venir » sans contrôle interactif tant que `LINKS.projects[1]` est nul.
+- Les affiches illustrées (non captures d’écran) sont en français : « Commande en ligne », « Agent IA en terminal », « Plateforme vidéo ». Les noms propres et noms des technologies sont conservés.
 
 **Services**
 

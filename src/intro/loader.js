@@ -40,9 +40,8 @@ function preparePulse() {
   return firstPulse
 }
 
-// The saved reference fades the logo for 1s, then the overlay for 1.3s. This project
-// now starts its fly-in at the overlay fade (user-requested staging), not behind an
-// entirely opaque overlay during the preceding logo fade.
+// The portfolio shortens the reference fades to 0.3s (logo) and 0.7s (overlay).
+// The fly-in still begins at the overlay fade, after the logo fade.
 export async function endLoader({ onFadeout, reducedMotion = false } = {}) {
   const overlay = document.getElementById('loader')
   if (!overlay || overlay.hasAttribute('data-done')) {
@@ -57,9 +56,9 @@ export async function endLoader({ onFadeout, reducedMotion = false } = {}) {
     onFadeout?.()
     await fade(overlay, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'linear' })
   } else {
-    await fade(logo, [{ opacity: 1 }, { opacity: 0 }], { duration: 1000, easing: 'cubic-bezier(0.2, 0, 0.8, 1)' })
+    await fade(logo, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'cubic-bezier(0.2, 0, 0.8, 1)' })
     onFadeout?.()
-    await fade(overlay, [{ opacity: 1 }, { opacity: 0 }], { duration: 1300, easing: 'cubic-bezier(0.4, 0, 0.8, 1)' })
+    await fade(overlay, [{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.8, 1)' })
   }
   hideLoader()
 }

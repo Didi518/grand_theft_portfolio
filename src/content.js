@@ -9,13 +9,26 @@ export const page = {
   logoAlt: 'Grand Theft Developer',
 }
 
-// Every link on the page. Samples: all '#' until the viewer fills them in.
+// Every link on the page. Internal navigation is live; sample destinations remain '#'.
 export const LINKS = {
   top: '#',
+  navigation: [
+    '#',
+    '#projets',
+    '#services',
+    '#a-propos',
+    '#clients',
+    '#blog',
+    '#contact',
+  ],
   hire: '#',
   meet: '#',
   ride: '#',
-  projects: ['#', '#', '#'],
+  projects: [
+    'https://mern-eats-frontend.onrender.com/',
+    'https://groovy-tube.vercel.app/videos/31635d99-6e2b-4f2a-9834-050923f1e8f7',
+    'https://groovy-tube.vercel.app/',
+  ],
   services: ['#', '#'],
   highlights: ['#', '#', '#'],
   clients: ['#', '#'],
@@ -36,6 +49,17 @@ export const nav = {
   monogram: 'KO',
   homeLabel: 'Grand Theft Developer, retour en haut de page',
   menuLabel: 'Ouvrir le menu',
+  closeMenuLabel: 'Fermer le menu',
+  language: 'Français',
+  items: [
+    'Accueil',
+    'Projets',
+    'Services',
+    'À propos',
+    'Clients',
+    'Blog',
+    'Contact',
+  ],
   pill: "M'engager",
 }
 
@@ -52,10 +76,13 @@ export const meet = {
   title: 'Rencontrez le développeur',
   play: 'Voir',
   featured: { eyebrow: 'À découvrir', title: 'En route', button: 'Voir' },
+  projectOpen: 'Ouvrir le projet',
+  projectNewTab: 'nouvel onglet',
+  projectPending: 'Démonstration à venir',
   projects: [
-    { eyebrow: 'IA', title: 'Assistant de lecture IA' },
-    { eyebrow: 'Web 3D', title: 'Site de basket en 3D' },
-    { eyebrow: 'Mobile', title: 'Appli de langues React Native' },
+    { eyebrow: 'Application web · MERN', title: '6 Stars Food' },
+    { eyebrow: 'Agent IA · OpenTUI', title: 'Vicecode' },
+    { eyebrow: 'Plateforme vidéo · Next.js', title: 'GroovyTube' },
   ],
 }
 

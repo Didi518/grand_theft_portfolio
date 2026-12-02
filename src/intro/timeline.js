@@ -73,5 +73,8 @@ export function buildIntro({ table, images, stage, dom, onDone }) {
   tl.addLabel('cue', finalUI + 81 * F - cueDuration)
   if (dom.cue) tl.fromTo(dom.cue, { autoAlpha: 0 }, { autoAlpha: 1, duration: cueDuration, ease: 'sine.inOut' }, 'cue')
 
+  // Portfolio playback: shorten the intro without changing its choreography.
+  tl.timeScale(1.38)
+
   return { tl, layers }
 }

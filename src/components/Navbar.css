@@ -100,3 +100,137 @@
   gap: calc(1.5 * var(--u));
   font-size: calc(3.5 * var(--u));
 }
+
+/* Rockstar-style modal navigation. Closed navbar geometry is unchanged.
+   Reference: supplied CSS and 1659×895 screenshot, excluding the promo strip. */
+html:has(.nav-drawer[open]) { overflow: hidden; }
+.nav-drawer {
+  --drawer-width: min(40vw, 100vh);
+  --drawer-duration: 500ms;
+  --drawer-ease: cubic-bezier(.645, .045, .355, 1);
+  --drawer-fade: cubic-bezier(.42, 0, .58, 1);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-lilac);
+  overflow: hidden;
+  pointer-events: auto;
+  overscroll-behavior: contain;
+}
+.nav-drawer[open] { display: block; }
+.nav-drawer::backdrop {
+  background: #11111799;
+  backdrop-filter: blur(150px) brightness(1.2) saturate(2.5);
+  animation: drawer-fade-in var(--drawer-duration) var(--drawer-fade) both;
+}
+.nav-drawer[data-closing]::backdrop { animation: drawer-fade-out var(--drawer-duration) var(--drawer-fade) both; }
+.nav-drawer-stage {
+  position: absolute;
+  inset: 0 var(--drawer-width) 0 0;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(12 * var(--u));
+  pointer-events: none;
+  background: linear-gradient(90deg, #15182b99, #22203955), radial-gradient(ellipse at 60% 48%, #9a5c7d30, transparent 70%);
+  animation: drawer-fade-in 1s var(--drawer-fade) 250ms both;
+}
+.nav-drawer-logo {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(20vh, 35%, 50vh);
+  height: auto;
+  filter: drop-shadow(0 0 164px #fff);
+}
+.nav-drawer-stage-footer {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: calc(3 * var(--u));
+  align-items: center;
+  color: #fff;
+}
+.nav-drawer-stage-footer a { pointer-events: auto; min-height: calc(14 * var(--u)); padding-inline: calc(7 * var(--u)); font-size: calc(4 * var(--u)); }
+.nav-drawer-tagline { display: grid; gap: calc(1 * var(--u)); text-transform: uppercase; font-size: calc(4 * var(--u)); line-height: 1.15; }
+.nav-drawer-tagline span { color: var(--color-lilac); font-size: calc(3.2 * var(--u)); }
+.nav-drawer-stack { display: flex; flex-direction: column; align-items: flex-end; gap: calc(.5 * var(--u)); font-size: calc(3.5 * var(--u)); }
+.nav-drawer-panel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--drawer-width);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: linear-gradient(180deg, #1d1e34, #10101d);
+  animation: drawer-slide-in var(--drawer-duration) var(--drawer-ease) both;
+  padding: calc(10 * var(--u)) calc(13 * var(--u)) calc(12 * var(--u));
+  gap: calc(15 * var(--u));
+  overflow: hidden;
+}
+.nav-drawer[data-closing] .nav-drawer-panel { animation: drawer-slide-out var(--drawer-duration) var(--drawer-ease) both; }
+.nav-drawer[data-closing] .nav-drawer-stage { animation: drawer-fade-out var(--drawer-duration) var(--drawer-fade) both; }
+.nav-drawer-header { display: flex; justify-content: space-between; align-items: center; gap: calc(3 * var(--u)); }
+.nav-drawer-brand { display: flex; align-items: center; gap: calc(4 * var(--u)); color: var(--color-paper); font-size: calc(4 * var(--u)); font-weight: 500; white-space: nowrap; }
+.nav-drawer-brand .nav-monogram { width: calc(7 * var(--u)); }
+.nav-drawer-brand span { border-left: 2px solid #ccc2f588; padding-left: calc(4 * var(--u)); }
+.nav-drawer-close { flex-shrink: 0; background: #30304e; color: var(--color-lilac); }
+.nav-drawer-close:hover { background: #3a3955; color: var(--color-cream); }
+.nav-drawer-close svg { width: 58%; height: 58%; }
+@media (min-width: 768px) {
+  .nav-drawer-brand { margin-left: calc(4 * var(--u)); }
+  .nav-drawer-close { margin-right: calc(-3 * var(--u)); }
+}
+.nav-drawer-links { list-style: none; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; }
+.nav-drawer-links a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: calc(15 * var(--u));
+  line-height: .9;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+  padding: calc(2 * var(--u)) calc(4 * var(--u));
+  color: var(--color-lilac);
+  transition: color 150ms ease-in-out;
+}
+.nav-drawer-links a[aria-current] { color: var(--color-cream); }
+.nav-drawer-links a:hover { color: var(--color-paper); }
+.nav-drawer a:focus-visible { outline: 2px solid var(--color-paper); outline-offset: -2px; }
+.nav-drawer-footer { display: flex; justify-content: space-between; align-items: center; font-size: calc(3.8 * var(--u)); color: var(--color-paper); }
+.nav-drawer-footer a:hover { color: var(--color-cream); }
+@keyframes drawer-slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes drawer-slide-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes drawer-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drawer-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@media (min-aspect-ratio: 2.25 / 1) { .nav-drawer { --drawer-width: max(40vw, 100vh); } }
+@media (max-width: 767.98px) {
+  .nav-drawer { --drawer-width: 85vw; }
+  .nav-drawer-panel { padding: calc(6 * var(--u)); gap: calc(8 * var(--u)); }
+  .nav-drawer-brand { gap: calc(2 * var(--u)); font-size: calc(4.2 * var(--u)); }
+  .nav-drawer-brand span { padding-left: calc(2 * var(--u)); }
+  .nav-drawer-links a { font-size: calc(12 * var(--u)); padding: calc(2 * var(--u)) 0; }
+  .nav-drawer-footer { font-size: calc(4 * var(--u)); }
+}
+@media (max-width: 767.98px) and (orientation: portrait) { .nav-drawer-stage { display: none; } }
+@media (max-width: 767.98px) and (orientation: landscape) {
+  .nav-drawer { --drawer-width: max(45vw, 53vh); }
+  .nav-drawer-panel { gap: calc(3 * var(--u)); padding: calc(3 * var(--u)) calc(5 * var(--u)); }
+  .nav-drawer-stage-footer { display: flex; flex-direction: column; }
+  .nav-drawer-tagline, .nav-drawer-stack { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-drawer::backdrop, .nav-drawer[data-closing]::backdrop,
+  .nav-drawer-panel, .nav-drawer-stage,
+  .nav-drawer[data-closing] .nav-drawer-panel, .nav-drawer[data-closing] .nav-drawer-stage { animation: none; }
+  .nav-drawer-links a { transition: none; }
+}

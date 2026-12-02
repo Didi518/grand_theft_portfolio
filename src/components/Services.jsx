@@ -42,7 +42,7 @@ export default function Services() {
   return (
     <section className="services" aria-label={services.label}>
       <ServicesBackdrop />
-      <div className="section-cards services-cards">
+      <div className="section-cards services-cards" id="services" tabIndex={-1}>
         {services.cards.map((card, index) => (
           <a key={card.title} className={`feature-card service-card service-card-${index + 1}`} href={LINKS.services[index]}>
             <picture className="feature-art">

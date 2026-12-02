@@ -16,7 +16,7 @@ assets/
 │   ├── squares/      ~1254²     achievements, beachfront-classic-car, performance-speedboat, supercar-projects-tower, supercar-tech-stack
 │   ├── scenes/       ~16:9      after-hours-nightclub (1024×572), code-master-supercar, projects-developer-supercar, rooftop-full-stack, site-glow-hotel-sign (2:1), sportbike-rider
 │   ├── banners/      ~5:2       alligator-float (2:1), sunset-coast, vault-heist
-│   ├── projects/     1254²      3d-basketball-website, ai-book-assistant, react-native-language-app
+│   ├── projects/     1254²      6-stars-food, vicecode, groovytube (anciennes illustrations conservées comme archives)
 │   ├── clients/      1254²      happy-clients-key-rack, miami-postcard-testimonial
 │   ├── blog/         1672×941   agentic-engineering-2026, ai-agents-escaped, system-design-architecture
 │   └── hero-masks/   desktop/ and mobile/: the outline of each of the hero intro's 10 pieces
@@ -36,7 +36,7 @@ assets/
 |---|---|
 | Loader | `brand/loader-logo.svg` |
 | Hero | `site/hero/`: one intro piece per shard (cut from the posters, squares and scenes), the logo layers and the poster |
-| Meet the Developer | scene: `site/meet-the-developer/scene` (projects-developer-supercar); featured card: `featured-desktop` (5:2) and `featured-mobile` (2:3, phones in portrait), both sportbike-rider; project cards: `card-1…3` (the three projects) |
+| Meet the Developer | scene: `site/meet-the-developer/scene` (projects-developer-supercar); featured card: `featured-desktop` (5:2) and `featured-mobile` (2:3, phones in portrait), both sportbike-rider; project cards: `card-1…3` (6 Stars Food, Vicecode, GroovyTube; conceptual art, not screenshots) |
 | Services | backdrop: the neck-rotation video (`hosted-media.json` → `services`); big card: `card-tall-desktop` / `card-tall-mobile` (site-glow-hotel-sign); wide card: `card-short` (rooftop-full-stack) |
 | Miami, USA. | backdrop: the city video (`hosted-media.json` → `city`) |
 | Wide cards under Miami | `site/highlights/`: `open-to-work` (sunset-coast), `after-hours` (after-hours-nightclub), `the-heist` (vault-heist), `off-the-clock` (alligator-float) |
