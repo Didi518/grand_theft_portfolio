@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+
+/* Our free stand-ins for the live site's font roles (Rockstar's fonts are never used):
+   ArtDeco Regular/Medium/Bold (400/500/700) -> Outfit; ArtDeco CondensedBold/CondensedHeavy (700/900) -> Barlow Condensed. */
+@font-face {
+  font-family: 'Outfit';
+  src: url('./assets/fonts/outfit-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('./assets/fonts/barlow-condensed-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('./assets/fonts/barlow-condensed-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  /* Measured on the live site (computed styles + CSS tokens). */
+  --color-ink: #0c0d1b; /* page background */
+  --color-pink: #ffb2c6; /* primary button + focus outline */
+  --color-pink-pressed: #fed6e3;
+  --color-pink-ink-hover: #9c4958; /* button text on hover/focus */
+  --color-pink-ink-pressed: #693c56;
+  --color-paper: #fdfbff; /* button background on hover/focus */
+  --color-lilac: #ccc2f5; /* hero sub-line */
+  --color-cream: #fff9cb; /* icon hover */
+  --color-cream-pressed: #ebe5b7;
+}
+
+/* The live site's scale: 1u = min(1vw / D, 2560px * 1% / D). D steps with the breakpoint, so sizes
+   grow with the viewport and stop at 2560px. Rules copied in the live site's order (later wins). */
+:root {
+  --d: 1;
+  --u: min(calc(1vw / var(--d)), calc(25.6px / var(--d)));
+  /* page side margin (live: grid padding) */
+  --page-x: 7.5vw;
+  /* navbar padding, button size, logo icon width */
+  --nav-pad: calc(6 * var(--u));
+  --nav-btn: calc(12 * var(--u));
+  --nav-icon: calc(7 * var(--u));
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  :root {
+    --d: 3;
+    --nav-pad: calc(7 * var(--u));
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --nav-icon: calc(9 * var(--u));
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --d: 3.5;
+    --page-x: 10vw;
+    --nav-pad: calc(10 * var(--u));
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --d: 4;
+    --page-x: 13vw;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --page-x: calc(64 * var(--u));
+  }
+}
+@media (min-aspect-ratio: 2.25 / 1) {
+  :root {
+    --d: 4.5;
+  }
+}
+@media (max-width: 767.98px) and (orientation: landscape) {
+  :root {
+    --d: 2;
+    --page-x: 15vw;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  /* Scroll is locked from first paint until the intro hands over to the static hero. */
+  html.is-locked {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-ink font-sans text-white antialiased;
+  }
+}
+
+/* Shared pink button states (live tokens: rest / hover / focus-visible / pressed). */
+.btn-pink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-radius: 1000px;
+  background: var(--color-pink);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-align: center;
+  white-space: nowrap;
+  outline: 4px solid transparent;
+  outline-offset: 4px;
+  transition:
+    color 0.2s ease-in-out,
+    background-color 0.2s ease-in-out,
+    outline-color 0.2s ease-in-out;
+  cursor: pointer;
+}
+.btn-pink:hover,
+.btn-pink:focus-visible {
+  background: var(--color-paper);
+  color: var(--color-pink-ink-hover);
+}
+.btn-pink:focus-visible {
+  outline-color: var(--color-pink);
+}
+.btn-pink:active {
+  background: var(--color-pink-pressed);
+  color: var(--color-pink-ink-pressed);
+}
+
+/* Grand Theft Developer — Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c0d1b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #625872;
+  border: 2px solid #0c0d1b;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffb2c6;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #fed6e3;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #625872 #0c0d1b;
+  }
+}

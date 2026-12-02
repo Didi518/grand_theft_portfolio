@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr" class="is-locked">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>%PAGE_TITLE%</title>
+    <meta name="description" content="%PAGE_DESCRIPTION%" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <link rel="stylesheet" href="/src/components/Loader.css" />
+    <link rel="preload" href="/src/assets/brand/loader-logo.svg" as="image" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="preload" href="/src/assets/fonts/outfit-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <!-- Loading screen: static so it shows from the first paint; src/intro/loader.js fades it out. -->
+    <div id="loader" class="loader" data-loading role="status">
+      <div class="loader-logo" aria-hidden="true">
+        <div class="loader-logo-back"></div>
+        <div class="loader-logo-front"></div>
+      </div>
+      <span class="sr-only">%LOADER_LABEL%</span>
+    </div>
+    <div id="root" inert></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

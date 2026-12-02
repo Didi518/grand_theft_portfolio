@@ -1,0 +1,113 @@
+/* Geometry from saved n5j5p6*, _15id12y1, _82fiuk*, _10vlklc*, jjnta2*.
+   Reuses the existing page-scale, cards and responsive layout conventions.
+   New crop, wrapping and carousel adjustments require a live comparison. */
+.miami, .collection, .site-footer { position: relative; max-width: 2560px; margin-inline: auto; }
+.miami { isolation: isolate; }
+.city-stage { position: relative; height: 100lvh; }
+.city-scene { position: relative; height: 100lvh; overflow: clip; }
+.city-visual { position: absolute; inset: 0; overflow: hidden; background: var(--color-ink); mask-image: linear-gradient(#000 60%,#0005 80%,transparent); }
+.city-visual video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.miami-bio { position: relative; z-index: 1; padding: 0 var(--page-x) calc(10 * var(--u)); display: grid; gap: calc(10 * var(--u) / 1.5); color: #fec497; }
+.miami-bio h2 { font-size: calc(18 * var(--u)); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+.miami-bio p { font-size: calc(10 * var(--u)); line-height: 1.2; letter-spacing: -.01em; font-weight: 500; text-wrap: pretty; }
+.gtd-scroll-motion .city-stage { height: 250lvh; }
+.gtd-scroll-motion .miami-bio { background-image: linear-gradient(0deg,#fec497 10%,#e9639b 100%); background-clip: text; color: transparent; }
+.highlights { padding-top: 0; }
+.highlight-card { aspect-ratio: 5 / 2; align-items: center; }
+.highlight-left { justify-content: flex-start; }
+.highlight-right { justify-content: flex-end; }
+.highlight-right::after { background: linear-gradient(270deg,#0c0d1bb0,transparent 76%); }
+.highlight-card .feature-art { object-fit: contain; }
+.highlight-right .feature-art { max-width: 1024px; left: 50%; translate: -50% 0; }
+.highlight-right::before { content: ""; position: absolute; inset: 0; z-index: -3; background: var(--highlight-art) center / cover; filter: blur(16px); }
+.highlight-card:hover .feature-art { transform: none; } /* do not enlarge low-res art on hover */
+.highlight-card .feature-copy h3 { font-size: calc(10 * var(--u)); }
+.highlight-card .feature-copy { max-width: 48%; }
+.collection { padding: calc(10 * var(--u)) var(--page-x); display: grid; gap: calc(8 * var(--u)); }
+.collection-heading { display: flex; justify-content: space-between; align-items: baseline; gap: calc(4 * var(--u)); }
+.collection-heading h2 { font-size: calc(8 * var(--u)); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; color: var(--color-paper); }
+.collection-heading a { color: var(--color-cream); font-size: max(12px,calc(3.5 * var(--u))); white-space: nowrap; }
+.collection-heading a:hover, .site-footer a:hover { text-decoration: underline; }
+.collection-carousel { min-width: 0; }
+.collection-track { display: grid; gap: calc(2.5 * var(--u)); min-width: 0; padding: 5px; margin: -5px; }
+.collection-2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.collection-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.client-card { align-items: flex-end; }
+.client-card .feature-copy h3 { font-size: calc(10 * var(--u)); }
+.client-card .feature-copy { gap: calc(3 * var(--u)); }
+.blog-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: calc(3 * var(--u)); background: #1f1f38; color: var(--color-paper); }
+.blog-art { overflow: hidden; aspect-ratio: 16 / 9; }
+.blog-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease-out; }
+.blog-card:hover img { transform: scale(1.025); }
+.blog-copy { padding: calc(4 * var(--u)); display: grid; gap: calc(2 * var(--u)); }
+.blog-copy h3 { font-size: calc(4 * var(--u)); font-weight: 500; line-height: 1.2; }
+.blog-copy time { font-size: max(12px,calc(3 * var(--u))); color: var(--color-lilac); }
+.collection-controls { display: flex; justify-content: center; gap: calc(4 * var(--u)); margin-top: calc(4 * var(--u)); }
+.collection-controls button { border-radius: 100%; width: max(44px,calc(10 * var(--u))); aspect-ratio: 1; background: var(--color-paper); color: var(--color-ink); font-size: 24px; cursor: pointer; }
+.collection-controls button:disabled { opacity: .3; cursor: default; }
+.site-footer { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); padding: calc(10 * var(--u)) var(--page-x); color: var(--color-lilac); text-align: center; }
+.footer-logo { display: block; width: calc(36 * var(--u)); max-width: 50%; }
+.footer-logo img { width: 100%; height: auto; }
+.footer-build { display: flex; align-items: center; justify-content: center; gap: calc(6 * var(--u)); padding: calc(4 * var(--u)) calc(8 * var(--u)); border: 1px solid #ffffff35; border-radius: 1000px; color: var(--color-paper); max-width: 100%; background: #ffffff08; }
+/* Footer CTA: newsletter hover/pressed tokens from saved Rockstar CSS.
+   Glow intentionally reuses the Hero CTA's measured Rockstar shadows. */
+.site-footer .footer-build {
+  cursor: pointer;
+  box-shadow: 0 0 28px transparent, 0 0 110px transparent;
+  transition: background-color .2s ease-in-out, box-shadow .5s linear;
+}
+@media (hover: hover) {
+  .site-footer .footer-build:hover {
+    background-color: #ffffff0d;
+    box-shadow: 0 0 28px rgba(53, 24, 32, .32), 0 0 110px rgba(255, 178, 198, .4);
+    text-decoration: none;
+  }
+}
+.site-footer .footer-build:focus-visible {
+  background-color: #ffffff0d;
+  box-shadow: 0 0 28px rgba(255, 178, 198, .32), 0 0 110px rgba(255, 178, 198, .4);
+  text-decoration: none;
+}
+.site-footer .footer-build:active {
+  background-color: #ffffff1a;
+  box-shadow: 0 0 28px rgba(255, 178, 198, .32), 0 0 80px rgba(255, 178, 198, .3);
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-footer .footer-build { transition: none; }
+}
+.footer-build strong { flex-shrink: 0; font-size: max(13px,calc(4 * var(--u))); }
+.footer-build span { font-size: max(12px,calc(3.5 * var(--u))); text-align: left; }
+.footer-links { display: grid; gap: calc(3 * var(--u)); }
+.footer-socials,.footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(5 * var(--u)); font-size: max(12px,calc(3.5 * var(--u))); }
+.footer-rating { display: flex; align-items: center; gap: calc(2 * var(--u)); font-size: max(12px,calc(3 * var(--u))); text-align: left; }
+.rating-mark { border: 2px solid currentColor; color: var(--color-paper); font-weight: 700; font-size: calc(8 * var(--u)); padding: 0 calc(2 * var(--u)); }
+.footer-disclaimer { font-size: max(11px,calc(2.5 * var(--u))); }
+.collection a:focus-visible,.collection-controls button:focus-visible,.site-footer a:focus-visible { outline: 4px solid var(--color-pink); outline-offset: 3px; }
+html.is-locked .miami,html.is-locked .collection,html.is-locked .site-footer { visibility: hidden; }
+@media (max-width: 767.98px) {
+  .miami-bio h2 { font-size: calc(10 * var(--u)); }
+  .miami-bio p { font-size: calc(5 * var(--u)); }
+  .collection-heading h2 { font-size: calc(6 * var(--u)); }
+  .collection-track { grid-auto-flow: column; grid-auto-columns: 82%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .collection-track > a { scroll-snap-align: start; }
+  .footer-build { flex-direction: column; border-radius: calc(7 * var(--u)); gap: calc(3 * var(--u)); }
+  .footer-build span { text-align: center; }
+}
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .highlight-card { aspect-ratio: auto; flex-direction: column; align-items: stretch; padding: 0; }
+  .highlight-card::before { position: static; background: none; filter: none; content: ''; display: block; aspect-ratio: 5 / 2; }
+  .highlight-card .feature-art { position: absolute; height: auto; aspect-ratio: 5 / 2; object-fit: contain; }
+  .highlight-card::after { background: linear-gradient(0deg,#0c0d1b85,transparent 70%); }
+  .highlight-card .feature-copy { max-width: 100%; }
+  .client-card .feature-copy h3 { font-size: calc(7 * var(--u)); }
+  .blog-copy h3 { font-size: calc(4.5 * var(--u)); }
+  .footer-logo { width: calc(30 * var(--u)); }
+}
+@media (max-width: 767.98px) and (orientation: landscape) {
+  .collection-track { grid-auto-columns: 48%; }
+  .highlight-card .feature-copy h3 { font-size: calc(7 * var(--u)); }
+  .highlight-card .feature-eyebrow { font-size: calc(3 * var(--u)); }
+  .highlight-card .feature-pill { min-height: calc(6 * var(--u)); font-size: calc(2.5 * var(--u)); }
+}
+@media (prefers-reduced-motion: reduce) { .blog-art img { transition: none; } .blog-card:hover img { transform: none; } }

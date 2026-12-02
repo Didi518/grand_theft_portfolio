@@ -1,0 +1,29 @@
+/* Keep the fixed spotlight above the page background and behind the actual page.
+   A clipped viewport wrapper prevents the 150vmax circle causing overflow. */
+#root { isolation: isolate; }
+.cursor-glow-layer { position: fixed; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.cursor-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 150vmax;
+  height: 150vmax;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, #1f1f38 0%, transparent 100%);
+  opacity: .5;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.cursor-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' fill='black'/%3E%3C/svg%3E");
+  mask-image: radial-gradient(50% 50%, #000 0%, transparent 100%);
+  pointer-events: none;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-glow-layer { display: none; }
+}

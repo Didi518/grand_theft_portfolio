@@ -1,0 +1,14 @@
+/* Scroll styles are activated only after the intro hands over. Reduced motion stays in normal flow. */
+.gtd-scroll-motion .meet { margin-top: -65lvh; }
+.gtd-scroll-motion .meet-cards { margin-top: 35lvh; }
+.gtd-scroll-motion .services-cards { margin-top: calc(-48 * var(--u)); }
+.gtd-scroll-motion .hero-wrap { transform-origin: center; }
+.gtd-scroll-motion .hero { pointer-events: none; }
+.gtd-scroll-motion .hero-cta { pointer-events: auto; }
+.gtd-scroll-motion .hero-cta[inert] { pointer-events: none; }
+.nav::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0c0d1bd9, transparent); opacity: 0; transition: opacity .3s ease-in-out; pointer-events: none; }
+.nav[data-scrolled='true']::before { opacity: 1; }
+/* No lower section must show through the transparent intro canvas while it's running. */
+html.is-locked .meet, html.is-locked .services { visibility: hidden; }
+@media (max-width: 767.98px) { .gtd-scroll-motion .services-cards { margin-top: calc(-36 * var(--u)); } }
+@media (prefers-reduced-motion: reduce) { .nav::before { transition: none; } }

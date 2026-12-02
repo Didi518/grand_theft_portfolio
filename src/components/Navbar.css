@@ -1,0 +1,102 @@
+/* Navbar. Values from the live site's CSS (see AGENTS.md Findings → Navbar). */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  width: 100vw;
+  padding: var(--nav-pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.nav-icon-btn {
+  pointer-events: auto;
+  width: var(--nav-btn);
+  height: var(--nav-btn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border-radius: 9999px;
+  outline: var(--u) solid transparent;
+  transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, outline-color 0.2s ease-in-out;
+  cursor: pointer;
+}
+.nav-icon-btn:focus-visible {
+  color: var(--color-cream);
+  outline-color: #fff;
+}
+@media (min-width: 768px) {
+  .nav-icon-btn:hover {
+    color: var(--color-cream);
+  }
+  .nav-icon-btn:active {
+    color: var(--color-cream-pressed);
+  }
+}
+
+.nav-monogram {
+  width: var(--nav-icon);
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.nav-monogram text {
+  font-family: var(--font-condensed);
+  font-weight: 900;
+  font-size: 104px;
+  fill: currentColor;
+}
+
+/* Menu icon: two bars. Live: bar 5u wide, 1u tall (≥768px: 7u, 1.5u), gap = bar height, rounded to .5px. */
+.nav-menu-bars {
+  --bar: round(var(--u), 0.5px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bar);
+}
+.nav-menu-bars > span {
+  display: block;
+  width: calc(5 * var(--u));
+  height: var(--bar);
+  background: currentColor;
+}
+@media (min-width: 768px) {
+  .nav-menu-bars {
+    --bar: round(calc(1.5 * var(--u)), 0.5px);
+  }
+  .nav-menu-bars > span {
+    width: calc(7 * var(--u));
+  }
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: calc(2.5 * var(--u));
+}
+@media (min-width: 768px) {
+  .nav-right {
+    gap: calc(4 * var(--u));
+  }
+}
+
+.nav-pill-wrap {
+  pointer-events: auto;
+  display: flex;
+}
+.nav-pill-wrap[data-visible='false'] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Pink pill button (live "_1092chnf" size: height 10u, padding 0 5u, text 3.5u). */
+.nav-pill {
+  min-width: calc(24 * var(--u));
+  min-height: calc(10 * var(--u));
+  padding: 0 calc(5 * var(--u));
+  gap: calc(1.5 * var(--u));
+  font-size: calc(3.5 * var(--u));
+}
