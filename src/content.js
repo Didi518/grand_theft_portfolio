@@ -21,23 +21,52 @@ export const LINKS = {
     '#blog',
     '#contact',
   ],
-  hire: '#',
-  meet: '#',
-  ride: '#',
+  hire: '/cv.pdf',
+  meet: '#a-propos',
+  ride: '#projets',
   projects: [
     'https://mern-eats-frontend.onrender.com/',
     'https://groovy-tube.vercel.app/videos/31635d99-6e2b-4f2a-9834-050923f1e8f7',
     'https://groovy-tube.vercel.app/',
   ],
-  services: ['#', '#'],
+  repositories: [
+    [
+      {
+        label: 'Front-end',
+        url: 'https://github.com/Didi518/mern_eats_frontend',
+      },
+      {
+        label: 'Back-end',
+        url: 'https://github.com/Didi518/mern_eats_backend',
+      },
+    ],
+    [
+      {
+        label: 'Code source',
+        url: 'https://github.com/Didi518/vicecode',
+      },
+    ],
+    [
+      {
+        label: 'Code source',
+        url: 'https://github.com/Didi518/groovy_tube',
+      },
+    ],
+  ],
+  services: ['#contact', '#contact'],
   highlights: ['#', '#', '#'],
-  clients: ['#', '#'],
-  allClients: '#',
-  blog: ['#', '#', '#'],
-  allPosts: '#',
-  build: '#',
-  socials: ['#', '#', '#', '#'],
-  footer: ['#', '#', '#'],
+  clients: [null, null],
+  allClients: null,
+  blog: [null, null, null],
+  allPosts: null,
+  build: 'https://github.com/Didi518/grand_theft_portfolio',
+  socials: [
+    'https://github.com/Didi518',
+    'https://www.linkedin.com/in/ko-/',
+    'https://x.com/Kev_geek',
+    'https://www.youtube.com/channel/UCRKHltp4ejyEJLzRYD8Hlqw',
+  ],
+  footer: ['mailto:kevin.ouali@gmail.com', '	/cv.pdf', null],
 }
 
 export const loader = {
