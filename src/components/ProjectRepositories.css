@@ -51,7 +51,10 @@
   text-decoration: none;
   white-space: nowrap;
   pointer-events: auto;
-  transition: color .2s ease-out, border-color .2s ease-out, background .2s ease-out;
+  transition:
+    color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    background 0.2s ease-out;
 }
 
 .project-repository-link svg {
@@ -72,10 +75,53 @@
   outline-offset: 2px;
 }
 
-@media (pointer: coarse) {
-  .project-repository-link { min-height: 44px; }
+.project-repository-link {
+  background: var(--color-pink);
+  color: var(--color-ink);
+  border-color: transparent;
+  box-shadow: 0 0 0 transparent;
+
+  transition:
+    box-shadow 0.5s linear,
+    color 0.5s linear,
+    background-color 0.5s linear,
+    border-color 0.5s linear;
+}
+
+.project-repository-link:hover,
+.project-repository-link:focus-visible {
+  background: var(--color-paper);
+  color: var(--color-pink-ink-hover);
+  border-color: transparent;
+
+  box-shadow:
+    0 0 18px rgba(53, 24, 32, 0.32),
+    0 0 55px rgba(255, 178, 198, 0.4);
+}
+
+.project-repository-link:active {
+  background: var(--color-pink-pressed);
+  color: var(--color-pink-ink-pressed);
+
+  box-shadow:
+    0 0 18px rgba(255, 178, 198, 0.32),
+    0 0 40px rgba(255, 178, 198, 0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-repository-link { transition: none; }
+  .project-repository-link {
+    transition: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .project-repository-link {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-repository-link {
+    transition: none;
+  }
 }
