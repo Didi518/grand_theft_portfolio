@@ -6,6 +6,7 @@ import Services from './components/Services.jsx'
 import Miami from './components/Miami.jsx'
 import { Clients, Blog } from './components/Collections.jsx'
 import Footer from './components/Footer.jsx'
+import SecretPlane from './components/SecretPlane.jsx'
 import { usePageScroll } from './scroll/usePageScroll.js'
 import { useCursorGlow } from './scroll/useCursorGlow.js'
 
@@ -28,6 +29,7 @@ export default function App() {
         <Blog />
       </main>
       <Footer />
+      <SecretPlane />
     </>
   )
 }
